@@ -791,7 +791,7 @@ const portfolioProjects = [
     },
     {
         id: 2,
-        title: "Coffee House",
+        title: "Coffee  ",
         description: "Промо-страница кофейни с меню и описанием блюд.",
         category: "landing",
         technologies: ["HTML", "CSS"],
