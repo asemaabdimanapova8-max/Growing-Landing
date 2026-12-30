@@ -1,4 +1,5 @@
-// 8
+//8
+
 const developer = {
     name: "Асема",
     position: "Frontend Developer",
@@ -110,16 +111,8 @@ if (availabilityElem) {
 
 
 
-
-
-
-
-
-
-
-
-
 //6
+
 const studentName = developer.name;
 const description = "Учусь делать сайт";
 const age = developer.age;
@@ -162,7 +155,13 @@ const lowerProfession = profession.toLowerCase();
 const sentenceConcat = "Меня зовут " + studentName + ", я " + lowerProfession + ".";
 const sentenceTemplate = `Я ${studentName}, изучаю веб-разработку и создаю проект ${upperProject}.`;
 
-if (document.querySelector("#original-text")) document.querySelector("#original-text").textContent = "Текст успешно изменён через JavaScript!";
+console.log("Длина имени:", studentName.length);
+const origEl = document.querySelector("#original-text");
+if (origEl) {
+    console.log("Текст до изменения:", origEl.textContent);
+    origEl.textContent = "Текст успешно изменён через JavaScript!";
+}
+
 if (document.querySelector("#concat-sentence")) document.querySelector("#concat-sentence").textContent = "Конкатенация: " + sentenceConcat;
 if (document.querySelector("#template-sentence")) document.querySelector("#template-sentence").textContent = "Шаблонная строка: " + sentenceTemplate;
 
@@ -173,29 +172,18 @@ let experience = developer.monthsLearning;
 const diffProjects = totalProjects - newProjects;
 const doubleProjects = totalProjects * 2;
 const remainderTwo = totalProjects % 2;
+
 console.log("Разница (-):", diffProjects);
 console.log("Удвоено (*):", doubleProjects);
 console.log("Остаток от деления на 2 (%):", remainderTwo);
-
-
-console.log("Длина имени:", studentName.length);
-const origEl = document.querySelector("#original-text");
-if (origEl) {
-    console.log("Текст до изменения:", origEl.textContent);
-    origEl.textContent = "Текст успешно изменён через JavaScript!";
-}
-
 
 const sampleBool = true;
 console.log("typeof имени (string):", typeof studentName);
 console.log("typeof возраста (number):", typeof age);
 console.log("typeof статуса (boolean):", typeof sampleBool);
 
-
 console.log('"5" + 2:', "5" + 2);
 console.log('Number("5") + 2:', Number("5") + 2);
-
-
 console.log('Number("Привет"):', Number("Привет"));
 
 
@@ -210,13 +198,7 @@ console.log('Number("Привет"):', Number("Привет"));
 
 
 
-
-
-
-
-
-
-
+//7
 
 let developerLevel = "";
 let ageStatus = age >= 18 ? "Совершеннолетний" : "Несовершеннолетний";
@@ -286,44 +268,12 @@ if (document.querySelector("#card-project-status")) document.querySelector("#car
 
 
 
+//9
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// ЛАБОРАТОРНАЯ РАБОТА №9
-
-// Анализ Growing Landing
+// Анализ Growing Landing:
 // Через JS (объект developer) уже выводятся: имя, должность, город, email, статус доступности,
 // а также количество проектов (#stat-projects) и месяцев обучения (#stat-experience).
 // Статичными в HTML были: список навыков (.pill-row), счётчик навыков (#skills-count) и карточки услуг (#services-list).
-
 
 console.log("Массив навыков:", developer.skills);
 console.log("Первый навык:", developer.skills[0]);
@@ -413,32 +363,7 @@ console.log("Количество услуг:", developer.services.length);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// 10
-
+//10
 
 function sayHello() {
     console.log("Привет, Growing Landing!");
@@ -575,35 +500,9 @@ renderSkills(developer.skills);
 renderServices(developer.services);
 
 
+//11
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// 11
-
-
-
+// ==================== ЛАБОРАТОРНАЯ РАБОТА №11 ====================
 const themeBtn = document.querySelector(".theme-toggle");
 console.log("Кнопка темы:", themeBtn);
 
@@ -611,26 +510,24 @@ if (themeBtn) {
     themeBtn.disabled = false;
 }
 
-function updateThemeButton() {
+function applyTheme(dark) {
+    document.body.classList.toggle("dark", dark);
     if (!themeBtn) return;
-    const isDark = document.body.classList.contains("dark");
-    themeBtn.textContent = isDark ? "☀️" : "🌙";
-    themeBtn.setAttribute("aria-pressed", String(isDark));
+    themeBtn.textContent = dark ? "☀️" : "🌙";
+    themeBtn.setAttribute("aria-pressed", String(dark));
     themeBtn.setAttribute(
         "aria-label",
-        isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
+        dark ? "Переключить на светлую тему" : "Переключить на тёмную тему"
     );
 }
 
 if (themeBtn) {
-    updateThemeButton();
     themeBtn.addEventListener("click", (event) => {
         console.log(event.type, event.target);
-        document.body.classList.toggle("dark");
-        updateThemeButton();
+        const dark = !document.body.classList.contains("dark");
+        applyTheme(dark);
     });
 }
-
 
 const faqQuestions = document.querySelectorAll(".faq-question");
 console.log("Количество вопросов FAQ:", faqQuestions.length);
@@ -644,35 +541,34 @@ for (const button of faqQuestions) {
         initialIcon.textContent = "+";
     }
 
-  button.addEventListener("click", () => {
-    const currentItem = button.closest(".faq-item");
-    if (!currentItem) return;
+    button.addEventListener("click", () => {
+        const currentItem = button.closest(".faq-item");
+        if (!currentItem) return;
 
-    const isAlreadyOpen = currentItem.classList.contains("active");
+        const isAlreadyOpen = currentItem.classList.contains("active");
 
-    for (const otherBtn of faqQuestions) {
-        const otherItem = otherBtn.closest(".faq-item");
-        if (otherItem) {
-            otherItem.classList.remove("active");
+        for (const otherBtn of faqQuestions) {
+            const otherItem = otherBtn.closest(".faq-item");
+            if (otherItem) {
+                otherItem.classList.remove("active");
+            }
+            otherBtn.setAttribute("aria-expanded", "false");
+            const otherIcon = otherBtn.querySelector("span");
+            if (otherIcon) {
+                otherIcon.textContent = "+";
+            }
         }
-        otherBtn.setAttribute("aria-expanded", "false");
-        const otherIcon = otherBtn.querySelector("span");
-        if (otherIcon) {
-            otherIcon.textContent = "+";
+
+        if (!isAlreadyOpen) {
+            currentItem.classList.add("active");
+            button.setAttribute("aria-expanded", "true");
+            const icon = button.querySelector("span");
+            if (icon) {
+                icon.textContent = "−";
+            }
         }
-    }
-
-    if (!isAlreadyOpen) {
-        currentItem.classList.add("active");
-        button.setAttribute("aria-expanded", "true");
-        const icon = button.querySelector("span");
-        if (icon) {
-            icon.textContent = "−";
-        }
-    }
-});
-
-
+    });
+}
 
 const reviews = [
     {
@@ -742,23 +638,6 @@ if (nextReviewBtn) {
 }
 
 renderSlide();
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -777,7 +656,6 @@ renderSlide();
 
 //12
 
-
 const portfolioProjects = [
     {
         id: 1,
@@ -791,7 +669,7 @@ const portfolioProjects = [
     },
     {
         id: 2,
-        title: "Coffee  ",
+        title: "Coffee house",
         description: "Промо-страница кофейни с меню и описанием блюд.",
         category: "landing",
         technologies: ["HTML", "CSS"],
@@ -901,23 +779,23 @@ const portfolioProjects = [
     }
 ];
 
-
 const titlesList = portfolioProjects.map((project) => project.title);
 console.log("ЛР12 — Названия проектов:", titlesList);
-
 
 const foundById = portfolioProjects.find((project) => project.id === 5);
 const notFoundById = portfolioProjects.find((project) => project.id === 999);
 console.log("ЛР12 — Проект с id=5:", foundById);
 console.log("ЛР12 — Проект с id=999:", notFoundById);
 
-
-
 const hasReact = portfolioProjects.some((project) => project.technologies.includes("React"));
 const hasKotlin = portfolioProjects.some((project) => project.technologies.includes("Kotlin"));
 console.log("ЛР12 — Есть проект с React:", hasReact);
 console.log("ЛР12 — Есть проект с Kotlin:", hasKotlin);
 
+let currentCategory = "all";
+let currentTechnology = "all";
+let currentSortBy = "default";
+let currentLimit = 4;
 
 function createProjectCard(project) {
     const card = document.createElement("article");
@@ -967,7 +845,6 @@ function createProjectCard(project) {
     return card;
 }
 
-
 function renderProjects(projectArray, limit = 4) {
     const listContainer = document.getElementById("projects-list");
     if (!listContainer) return;
@@ -978,18 +855,15 @@ function renderProjects(projectArray, limit = 4) {
     });
 }
 
-
 function filterProjects(projectArray, category = "all") {
     if (category === "all") return projectArray;
     return projectArray.filter((project) => project.category === category);
 }
 
-
 function filterByTechnology(projectArray, technology = "all") {
     if (technology === "all") return projectArray;
     return projectArray.filter((project) => project.technologies.includes(technology));
 }
-
 
 function sortProjects(projectArray, sortBy = "default") {
     const sortedCopy = [...projectArray];
@@ -1014,7 +888,6 @@ function sortProjects(projectArray, sortBy = "default") {
     return sortedCopy;
 }
 
-
 function updateCounter(foundCount) {
     const countEl = document.getElementById("count");
     if (!countEl) return;
@@ -1024,12 +897,10 @@ function updateCounter(foundCount) {
     countEl.textContent = `Найдено: ${foundCount} из ${totalCount} (показано: ${shownCount})`;
 }
 
-
 function showMore() {
     currentLimit += 4;
     updateProjects();
 }
-
 
 function updateEmptyState(filteredArray) {
     const emptyStateEl = document.getElementById("empty-state");
@@ -1041,12 +912,6 @@ function updateEmptyState(filteredArray) {
     showMoreButton.classList.toggle("hidden", currentLimit >= filteredArray.length);
 }
 
-
-let currentCategory = "all";
-let currentTechnology = "all";
-let currentSortBy = "default";
-let currentLimit = 4;
-
 function updateProjects() {
     let processed = filterProjects(portfolioProjects, currentCategory);
     processed = filterByTechnology(processed, currentTechnology);
@@ -1057,12 +922,13 @@ function updateProjects() {
     updateEmptyState(processed);
 }
 
-const labCategoryButtons = document.querySelectorAll(".category");
+const labCategoryButtons = document.querySelectorAll(".category[data-category]");
 const labTechSelect = document.getElementById("tech");
 const labSortSelect = document.getElementById("sort");
 const labShowMoreBtn = document.getElementById("show-more");
 
 labCategoryButtons.forEach((btn) => {
+    btn.classList.toggle("is-selected", btn.dataset.category === currentCategory);
     btn.addEventListener("click", () => {
         labCategoryButtons.forEach((item) => item.classList.remove("is-selected"));
         btn.classList.add("is-selected");
@@ -1074,6 +940,7 @@ labCategoryButtons.forEach((btn) => {
 });
 
 if (labTechSelect) {
+    labTechSelect.value = currentTechnology;
     labTechSelect.addEventListener("change", () => {
         currentTechnology = labTechSelect.value;
         currentLimit = 4;
@@ -1082,6 +949,7 @@ if (labTechSelect) {
 }
 
 if (labSortSelect) {
+    labSortSelect.value = currentSortBy;
     labSortSelect.addEventListener("change", () => {
         currentSortBy = labSortSelect.value;
         currentLimit = 4;
@@ -1094,8 +962,6 @@ if (labShowMoreBtn) {
 }
 
 updateProjects();
-
-
 
 const visitorInput = document.querySelector("#visitor-name");
 const greetBtn = document.querySelector("#greet-button");
@@ -1147,15 +1013,8 @@ if (visitorInput && greetBtn && greetingMsg) {
 
 
 
+//13
 
-
-
-
-
-
-
-
-// 13
 const lab13SearchInput = document.querySelector("#project-search");
 const lab13ClearSearchBtn = document.querySelector("#clear-search");
 let lab13Query = "";
@@ -1183,15 +1042,15 @@ updateProjects = function () {
 };
 
 if (lab13SearchInput) {
-    lab13SearchInput.addEventListener("input", () => {
+    lab13SearchInput.oninput = () => {
         lab13Query = lab13SearchInput.value;
         currentLimit = 4;
         updateProjects();
-    });
+    };
 }
 
 if (lab13ClearSearchBtn) {
-    lab13ClearSearchBtn.addEventListener("click", () => {
+    lab13ClearSearchBtn.onclick = () => {
         if (lab13SearchInput) {
             lab13SearchInput.value = "";
             lab13SearchInput.focus();
@@ -1199,10 +1058,8 @@ if (lab13ClearSearchBtn) {
         lab13Query = "";
         currentLimit = 4;
         updateProjects();
-    });
+    };
 }
-
-updateProjects();
 
 const lab13Form = document.querySelector("#contact-form");
 const lab13NameInput = document.querySelector("#contact-name");
@@ -1324,6 +1181,7 @@ if (lab13PhoneInput) {
 }
 
 if (lab13MessageInput) {
+    updateLab13Counter();
     lab13MessageInput.addEventListener("input", updateLab13Counter);
 }
 
@@ -1356,20 +1214,37 @@ document.querySelectorAll("#services-list .service-card").forEach((card, index) 
     card.appendChild(btn);
 });
 
+function clearValidation() {
+    [lab13NameInput, lab13EmailInput, lab13PhoneInput, lab13ServiceSelect, lab13MessageInput, lab13AgreementInput].forEach((el) => {
+        if (el) {
+            el.classList.remove("valid", "invalid");
+            el.removeAttribute("aria-invalid");
+        }
+    });
+    [lab13NameError, lab13EmailError, lab13PhoneError, lab13ServiceError, lab13MessageError, lab13AgreementError].forEach((err) => {
+        if (err) err.textContent = "";
+    });
+}
+
 if (lab13Form) {
-    lab13Form.addEventListener("submit", (event) => {
+    lab13Form.onsubmit = (event) => {
         event.preventDefault();
 
-        const a = validateName();
-        const b = validateEmail();
-        const c = validatePhone();
-        const e = validateService();
-        const f = validateMessage();
-        const g = validateAgreement();
+        const checks = [
+            validateName(),
+            validateEmail(),
+            validatePhone(),
+            validateService(),
+            validateMessage(),
+            validateAgreement()
+        ];
 
-        if (!(a && b && c && e && f && g)) {
+        const statusTextEl = document.querySelector("#status-text");
+        if (!checks.every(Boolean)) {
             if (lab13FormStatus) {
-                lab13FormStatus.textContent = "Исправьте ошибки в форме.";
+                lab13FormStatus.hidden = false;
+                if (statusTextEl) statusTextEl.textContent = "Исправьте ошибки в форме.";
+                else lab13FormStatus.textContent = "Исправьте ошибки в форме.";
             }
             return;
         }
@@ -1377,20 +1252,375 @@ if (lab13Form) {
         const data = Object.fromEntries(new FormData(lab13Form));
         console.log("Данные формы:", data);
 
+        lab13Form.reset();
+        clearValidation();
+        updateLab13Counter();
+
         if (lab13FormStatus) {
-            lab13FormStatus.textContent = "Заявка успешно отправлена!";
+            lab13FormStatus.hidden = false;
+            if (statusTextEl) statusTextEl.textContent = "Заявка принята!";
+            else lab13FormStatus.textContent = "Заявка принята!";
+        }
+    };
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//14
+
+function safeReadJSON(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        if (raw === null) return fallback;
+        return JSON.parse(raw);
+    } catch (err) {
+        console.warn(`Ошибка чтения JSON из localStorage["${key}"]:`, err);
+        return fallback;
+    }
+}
+
+// Задание 01: Работа с JSON
+const jsonProjects = JSON.stringify(portfolioProjects);
+const restoredProjects = JSON.parse(jsonProjects);
+console.log(
+    "ЛР14 JSON — typeof:",
+    typeof jsonProjects,
+    "| исходно:",
+    portfolioProjects.length,
+    "| восстановлено:",
+    restoredProjects.length
+);
+
+// Задания 02–03: Сохранение и восстановление темы
+applyTheme(localStorage.getItem("theme") === "dark");
+if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+        const dark = document.body.classList.contains("dark");
+        localStorage.setItem("theme", dark ? "dark" : "light");
+    });
+}
+
+// Задание 04: Сохранение и восстановление фильтров
+const allowedCategories = ["all", "landing", "shop", "app"];
+const allowedTechnologies = ["all", "HTML", "CSS", "JavaScript", "React"];
+const allowedSorts = ["default", "name-asc", "name-desc", "rating-desc", "year-desc"];
+
+function saveFilters() {
+    localStorage.setItem(
+        "filters",
+        JSON.stringify({
+            category: currentCategory,
+            technology: currentTechnology,
+            sortBy: currentSortBy
+        })
+    );
+}
+
+const savedFilters = safeReadJSON("filters", {});
+if (savedFilters && typeof savedFilters === "object") {
+    if (allowedCategories.includes(savedFilters.category)) {
+        currentCategory = savedFilters.category;
+    }
+    if (allowedTechnologies.includes(savedFilters.technology)) {
+        currentTechnology = savedFilters.technology;
+    }
+    if (allowedSorts.includes(savedFilters.sortBy)) {
+        currentSortBy = savedFilters.sortBy;
+    }
+}
+
+labCategoryButtons.forEach((btn) => {
+    btn.classList.toggle("is-selected", btn.dataset.category === currentCategory);
+    btn.addEventListener("click", saveFilters);
+});
+
+if (labTechSelect) {
+    labTechSelect.value = currentTechnology;
+    labTechSelect.addEventListener("change", saveFilters);
+}
+
+if (labSortSelect) {
+    labSortSelect.value = currentSortBy;
+    labSortSelect.addEventListener("change", saveFilters);
+}
+
+// Задание 05: Восстановление и сохранение черновика сообщения
+if (lab13MessageInput) {
+    lab13MessageInput.value = localStorage.getItem("draft") ?? "";
+    updateLab13Counter();
+    lab13MessageInput.addEventListener("input", () => {
+        localStorage.setItem("draft", lab13MessageInput.value);
+    });
+}
+
+document.querySelectorAll("#services-list .order-service-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+        if (lab13MessageInput) {
+            localStorage.setItem("draft", lab13MessageInput.value);
+        }
+    });
+});
+
+// Задание 06: SessionStorage — счётчик загрузок страницы в текущей вкладке
+const sessionVisits = Number(sessionStorage.getItem("visits") ?? 0) + 1;
+sessionStorage.setItem("visits", String(sessionVisits));
+const sessionVisitsEl = document.querySelector("#session-visits");
+if (sessionVisitsEl) {
+    sessionVisitsEl.textContent = `Загрузок в этой вкладке: ${sessionVisits}`;
+}
+console.log("ЛР14 SessionStorage visits:", sessionVisits);
+
+// Задания 07–08: Избранные проекты
+const validProjectIds = new Set(portfolioProjects.map((project) => project.id));
+const rawFavorites = safeReadJSON("favorites", []);
+let favorites = Array.isArray(rawFavorites)
+    ? [...new Set(rawFavorites.filter((id) => validProjectIds.has(id)))]
+    : [];
+let onlyFavorites = false;
+
+const favoritesFilterBtn = document.querySelector("#favorites-filter");
+const favoritesCountEl = document.querySelector("#favorites-count");
+
+function updateFavoritesCounter() {
+    if (favoritesCountEl) {
+        favoritesCountEl.textContent = String(favorites.length);
+    }
+}
+
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter((item) => item !== id);
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    updateFavoritesCounter();
+    updateProjects();
+}
+
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter((project) => favorites.includes(project.id))
+        : items;
+}
+
+const lab12CreateProjectCard = createProjectCard;
+createProjectCard = function (project) {
+    const card = lab12CreateProjectCard(project);
+    const titleEl = card.querySelector(".project-item-title");
+    if (!titleEl) return card;
+
+    const header = document.createElement("div");
+    header.classList.add("project-item-header");
+    titleEl.replaceWith(header);
+    header.appendChild(titleEl);
+
+    const isFavorite = favorites.includes(project.id);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("favorite-btn");
+    heart.textContent = isFavorite ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFavorite));
+    heart.setAttribute("aria-label", "Избранное");
+    heart.title = isFavorite ? "Убрать из избранного" : "Добавить в избранное";
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+
+    header.appendChild(heart);
+    return card;
+};
+
+updateProjects = function () {
+    let processed = searchProjects(portfolioProjects, lab13Query);
+    processed = filterProjects(processed, currentCategory);
+    processed = filterByTechnology(processed, currentTechnology);
+    processed = filterFavorites(processed);
+    processed = sortProjects(processed, currentSortBy);
+
+    renderProjects(processed, currentLimit);
+    updateCounter(processed.length);
+    updateEmptyState(processed);
+};
+
+if (favoritesFilterBtn) {
+    favoritesFilterBtn.addEventListener("click", () => {
+        onlyFavorites = !onlyFavorites;
+        favoritesFilterBtn.classList.toggle("is-selected", onlyFavorites);
+        favoritesFilterBtn.setAttribute("aria-pressed", String(onlyFavorites));
+        currentLimit = 4;
+        updateProjects();
+    });
+}
+
+updateFavoritesCounter();
+updateProjects();
+
+// Задания 09–10: Автоматический слайдер отзывов и управление таймером
+const reviewsSlider = document.querySelector(".reviews-slider");
+let sliderIntervalId = null;
+
+function startSlider() {
+    if (sliderIntervalId !== null) return;
+    sliderIntervalId = setInterval(nextSlide, 5000);
+}
+
+function stopSlider() {
+    clearInterval(sliderIntervalId);
+    sliderIntervalId = null;
+}
+
+if (reviewsSlider && reviews.length > 1) {
+    reviewsSlider.addEventListener("mouseenter", stopSlider);
+    reviewsSlider.addEventListener("mouseleave", startSlider);
+    startSlider();
+}
+
+// Задание 11: Debounce для поиска
+function debounce(fn, delay = 300) {
+    let timerId;
+    const debounced = (...args) => {
+        clearTimeout(timerId);
+        timerId = setTimeout(() => fn(...args), delay);
+    };
+    debounced.cancel = () => clearTimeout(timerId);
+    return debounced;
+}
+
+const delayedUpdate = debounce(() => {
+    console.log("ЛР14 Debounce — выполнен поиск по запросу:", JSON.stringify(lab13Query));
+    updateProjects();
+}, 300);
+
+if (lab13SearchInput) {
+    lab13SearchInput.oninput = () => {
+        lab13Query = lab13SearchInput.value;
+        currentLimit = 4;
+        if (lab13Query.trim() === "") {
+            delayedUpdate.cancel();
+            updateProjects();
+        } else {
+            delayedUpdate();
+        }
+    };
+}
+
+if (lab13ClearSearchBtn) {
+    lab13ClearSearchBtn.onclick = () => {
+        delayedUpdate.cancel();
+        if (lab13SearchInput) {
+            lab13SearchInput.value = "";
+            lab13SearchInput.focus();
+        }
+        lab13Query = "";
+        currentLimit = 4;
+        updateProjects();
+    };
+}
+
+// Задание 12: Создание Promise (имитация асинхронной отправки)
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (success) {
+                resolve("Заявка принята!");
+            } else {
+                reject(new Error("Ошибка отправки"));
+            }
+        }, 2000);
+    });
+}
+
+// Задание 14: Управление состояниями интерфейса формы
+const statusSpinner = lab13FormStatus ? lab13FormStatus.querySelector(".spinner") : null;
+const statusText = document.querySelector("#status-text");
+const sendBtn = document.querySelector("#send-btn");
+
+function setState(type, message = "") {
+    if (!lab13FormStatus) return;
+    lab13FormStatus.classList.remove("loading", "success", "error");
+    lab13FormStatus.classList.add(type);
+    lab13FormStatus.hidden = false;
+    if (statusSpinner) {
+        statusSpinner.hidden = type !== "loading";
+    }
+    if (statusText) {
+        statusText.textContent = message;
+    }
+    if (sendBtn) {
+        sendBtn.disabled = type === "loading";
+    }
+}
+
+// Задание 13: Асинхронная обработка отправки формы
+let sending = false;
+
+if (lab13Form) {
+    lab13Form.onsubmit = async (event) => {
+        event.preventDefault();
+        if (sending) return;
+
+        const checks = [
+            validateName(),
+            validateEmail(),
+            validatePhone(),
+            validateService(),
+            validateMessage(),
+            validateAgreement()
+        ];
+
+        if (!checks.every(Boolean)) {
+            setState("error", "Исправьте ошибки в форме.");
+            return;
         }
 
-        lab13Form.reset();
-        [lab13NameInput, lab13EmailInput, lab13PhoneInput, lab13ServiceSelect, lab13MessageInput, lab13AgreementInput].forEach((el) => {
-            if (el) {
-                el.classList.remove("valid", "invalid");
-                el.removeAttribute("aria-invalid");
+        const data = Object.fromEntries(new FormData(lab13Form));
+        console.log("Данные формы:", data);
+
+        sending = true;
+        setState("loading", "Отправляем...");
+
+        try {
+            const result = await sendForm(Math.random() > 0.3);
+            lab13Form.reset();
+            clearValidation();
+            updateLab13Counter();
+            localStorage.removeItem("draft");
+            setState("success", result);
+        } catch (err) {
+            setState("error", err.message);
+        } finally {
+            sending = false;
+            if (sendBtn) {
+                sendBtn.disabled = false;
             }
-        });
-        [lab13NameError, lab13EmailError, lab13PhoneError, lab13ServiceError, lab13MessageError, lab13AgreementError].forEach((err) => {
-            if (err) err.textContent = "";
-        });
-        updateLab13Counter();
-    });
+        }
+    };
 }

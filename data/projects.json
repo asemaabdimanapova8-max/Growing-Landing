@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "title": "Growing Landing",
+    "description": "Лендинг личного портфолио с адаптивной сеткой.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/landing-1.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Coffee house",
+    "description": "Промо-страница кофейни с меню и описанием блюд.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/landing-2.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Travel Guide",
+    "description": "Лендинг маршрутов и путешествий по горам.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/landing-3.jpg"
+  },
+  {
+    "id": 4,
+    "title": "Event Studio",
+    "description": "Лендинг образовательной конференции и программы.",
+    "category": "landing",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/landing-4.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Smart Shop",
+    "description": "Интернет-магазин техники с карточками товаров.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/shop-1.jpg"
+  },
+  {
+    "id": 6,
+    "title": "Book Store",
+    "description": "Онлайн-магазин книг с подборками по жанрам.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/shop-2.jpg"
+  },
+  {
+    "id": 7,
+    "title": "Eco Market",
+    "description": "Магазин натуральных товаров и фермерских продуктов.",
+    "category": "shop",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/shop-3.jpg"
+  },
+  {
+    "id": 8,
+    "title": "Sport Gear",
+    "description": "Витрина спортивной одежды и аксессуаров.",
+    "category": "shop",
+    "technologies": ["HTML", "JavaScript"],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/shop-4.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Task Manager",
+    "description": "Веб-приложение для планирования учебных задач.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript", "React"],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/app-1.jpg"
+  },
+  {
+    "id": 10,
+    "title": "Budget Tracker",
+    "description": "Приложение для учёта расходов и накоплений.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/app-2.jpg"
+  },
+  {
+    "id": 11,
+    "title": "Habit Flow",
+    "description": "Трекер ежедневных привычек и регулярных занятий.",
+    "category": "app",
+    "technologies": ["JavaScript", "React"],
+    "rating": 4,
+    "year": 2026,
+    "image": "images/app-3.jpg"
+  },
+  {
+    "id": 12,
+    "title": "Note Pad",
+    "description": "Приложение для быстрых заметок и конспектов.",
+    "category": "app",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "rating": 2,
+    "year": 2024,
+    "image": "images/Code_Generated_Image.jpeg"
+  }
+]
