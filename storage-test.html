@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Storage Test</title>
+</head>
+<body>
+  <h1>Тест хранилища</h1>
+  <button id="save">Сохранить</button>
+  <button id="read">Прочитать</button>
+  <button id="clear">Очистить</button>
+  <pre id="out"></pre>
+
+  <script type="module">
+    import { setLocal, getLocal, removeLocal } from './storage.js';
+    const out = document.getElementById('out');
+    document.getElementById('save').onclick = () => {
+      setLocal('growing_test', { ok: true, time: Date.now() });
+      out.textContent = 'Сохранено';
+    };
+    document.getElementById('read').onclick = () => {
+      out.textContent = JSON.stringify(getLocal('growing_test'), null, 2);
+    };
+    document.getElementById('clear').onclick = () => {
+      removeLocal('growing_test');
+      out.textContent = 'Очищено';
+    };
+  </script>
+</body>
+</html>
