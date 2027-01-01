@@ -1,1 +1,4 @@
-<link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#111827" />
+  <path d="M18 42L29 31L36 37L46 23M46 23H37M46 23V32" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
